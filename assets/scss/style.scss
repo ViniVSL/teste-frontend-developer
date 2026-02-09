@@ -1,0 +1,217 @@
+$primary: #020617;    
+$secondary: #0f172a;
+$accent: #22d3ee;     
+$accent-glow: rgba(34, 211, 238, 0.3);
+$text-main: #f8fafc;
+$text-dim: #94a3b8;
+
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+body { 
+    font-family: 'Space Grotesk', sans-serif; 
+    line-height: 1.6; color: $text-main; background-color: $primary; overflow-x: hidden;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; }
+.highlight { color: $accent; text-shadow: 0 0 10px $accent-glow; }
+
+// HEADER
+.main-header {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba($primary, 0.8); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba($accent, 0.1); padding: 15px 0;
+    .header-flex { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.6rem; font-weight: 800; color: #fff; span { color: $accent; } }
+    .btn-contact { 
+        background: transparent; border: 1px solid $accent; color: $accent;
+        padding: 8px 18px; border-radius: 6px; font-weight: 600; text-decoration: none;
+        transition: 0.3s; &:hover { background: $accent; color: $primary; }
+    }
+}
+
+// HERO
+.hero {
+    padding-top: 160px; padding-bottom: 100px;
+    background: radial-gradient(circle at 90% 10%, rgba($accent, 0.05), transparent), $primary;
+    .hero-flex { display: flex; gap: 4rem; align-items: center; }
+    .hero-text { flex: 1; h1 { font-size: 3.5rem; line-height: 1.1; margin: 20px 0; } p { font-size: 1.1rem; color: $text-dim; margin-bottom: 25px; } }
+    .hero-form-card {
+        flex: 0 0 380px; background: $secondary; padding: 35px; border-radius: 20px; border: 1px solid rgba($accent, 0.2);
+        .form-group { margin-bottom: 15px; label { display: block; font-size: 0.7rem; color: $accent; margin-bottom: 5px; font-weight: 700; } input, select { width: 100%; padding: 10px; background: rgba($primary, 0.6); border: 1px solid rgba($accent, 0.1); border-radius: 6px; color: #fff; } }
+        .btn-submit { width: 100%; padding: 15px; background: $accent; color: $primary; border: none; border-radius: 6px; font-weight: 800; cursor: pointer; transition: 0.3s; &:hover { background: #fff; box-shadow: 0 0 20px #fff; } }
+    }
+}
+
+// ABOUT
+.about {
+    position: relative; padding: 120px 0;
+    background: linear-gradient(90deg, $primary 35%, rgba($primary, 0.8) 55%, rgba($primary, 0.2) 100%), url('../img/FOTO-PROFISSIONAL.jpg') no-repeat;
+    background-position: right center; background-size: contain; 
+    .about-container { display: flex; justify-content: flex-start; align-items: center; min-height: 500px; }
+    .about-card {
+        width: 100%; max-width: 580px; background: transparent; text-align: left;
+        .top-subtitle { color: $accent; font-weight: 700; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; }
+        h2 { font-size: 3rem; margin: 15px 0; }
+        .description p { margin-bottom: 20px; color: $text-main; font-size: 1.1rem; opacity: 0.9; }
+    }
+    .social-links { display: flex; gap: 15px; margin-top: 35px; a { color: #fff; text-decoration: none; background: rgba($accent, 0.1); border: 1px solid rgba($accent, 0.2); padding: 12px 20px; border-radius: 8px; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: 0.3s; &:hover { background: $accent; color: $primary; transform: translateY(-3px); } } }
+}
+
+// BENEFITS
+.benefits {
+    padding: 100px 0; background: $secondary;
+    .section-title { text-align: center; margin-bottom: 60px; font-size: 2.5rem; }
+    
+    .swiper { padding: 20px 0 60px; }
+
+    .benefit-item {
+        background: $primary; padding: 50px 40px; border-radius: 24px;
+        border: 1px solid rgba($accent, 0.1); text-align: center;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        height: 100%; cursor: pointer;
+        position: relative; overflow: hidden;
+
+        &::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: $accent; transform: scaleX(0); transition: 0.4s; transform-origin: left;
+        }
+
+        .icon-box {
+            width: 70px; height: 70px; background: rgba($accent, 0.05); border-radius: 18px;
+            display: flex; align-items: center; justify-content: center; margin: 0 auto 25px;
+            transition: 0.4s;
+            i { font-size: 2rem; color: $accent; }
+        }
+
+        h4 { font-size: 1.4rem; margin-bottom: 15px; transition: 0.3s; }
+        p { color: $text-dim; font-size: 0.95rem; line-height: 1.6; }
+
+        &:hover {
+            transform: translateY(-15px);
+            border-color: rgba($accent, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba($accent, 0.1);
+            
+            &::before { transform: scaleX(1); }
+            .icon-box { background: $accent; i { color: $primary; transform: rotateY(180deg); } }
+            h4 { color: $accent; }
+        }
+    }
+
+    .swiper-pagination-bullet { background: $text-dim; opacity: 0.5; }
+    .swiper-pagination-bullet-active { background: $accent; width: 25px; border-radius: 5px; opacity: 1; }
+}
+
+// FAQ
+.faq {
+    padding: 100px 0; .faq-list { max-width: 800px; margin: 0 auto; }
+    .faq-item {
+        background: $secondary; border: 1px solid rgba($accent, 0.1); margin-bottom: 15px; border-radius: 12px; transition: 0.3s;
+        .faq-question { width: 100%; padding: 22px; background: transparent; border: none; color: #fff; font-size: 1.1rem; font-weight: 600; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: 0.4s; padding: 0 22px; p { padding-bottom: 22px; color: $text-dim; } }
+        &.active { border-color: $accent; background: rgba($accent, 0.02); .faq-answer { max-height: 200px; } i { transform: rotate(180deg); color: $accent; } }
+    }
+}
+
+// FINAL CTA
+.final-cta {
+    padding: 120px 0; background: linear-gradient(rgba($primary, 0.95), rgba($primary, 0.95)), url('../img/coding-bg.jpg');
+    background-size: cover; text-align: center; border-top: 1px solid rgba($accent, 0.1);
+    .cta-content { max-width: 800px; margin: 0 auto; h2 { font-size: 3rem; margin-bottom: 25px; } p { font-size: 1.25rem; color: $text-dim; margin-bottom: 45px; } }
+    .btn-main-cta {
+        display: inline-flex; align-items: center; gap: 12px; background: $accent; color: $primary; padding: 22px 50px; border-radius: 50px;
+        font-size: 1.3rem; font-weight: 800; text-decoration: none; transition: 0.4s; box-shadow: 0 10px 30px rgba($accent, 0.3);
+        &:hover { transform: translateY(-5px) scale(1.02); background: #fff; box-shadow: 0 15px 40px rgba(255,255,255,0.2); }
+    }
+    .pulse-indicator { display: block; margin-top: 25px; color: $accent; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; animation: pulse 2s infinite; }
+}
+
+@keyframes pulse { 0% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(0.98); } 100% { opacity: 1; transform: scale(1); } }
+
+footer { padding: 50px 0; border-top: 1px solid rgba($accent, 0.05); .footer-grid { display: flex; justify-content: space-between; align-items: center; color: $text-dim; } }
+
+/* --- RESPONSIVIDADE --- */
+
+// TABLETS E TELAS MÉDIAS
+@media (max-width: 992px) {
+    .container { padding: 0 30px; }
+
+    .hero {
+        padding-top: 120px;
+        .hero-flex {
+            flex-direction: column;
+            text-align: center;
+            gap: 3rem;
+        }
+        .hero-text h1 { font-size: 2.8rem; }
+        .hero-form-card { flex: 1; width: 100%; max-width: 500px; }
+    }
+
+    .about {
+        background-image: none !important; // Remove a imagem de fundo para focar no conteúdo
+        padding: 80px 0;
+        .about-container { justify-content: center; text-align: center; }
+        .about-card { 
+            max-width: 100%; 
+            text-align: center;
+            h2 { font-size: 2.5rem; }
+        }
+        .social-links { justify-content: center; flex-wrap: wrap; }
+    }
+
+    .final-cta {
+        .cta-content h2 { font-size: 2.5rem; }
+    }
+}
+
+// CELULARES
+@media (max-width: 768px) {
+    .main-header {
+        .header-flex { flex-direction: column; gap: 15px; }
+        .nav-menu { width: 100%; text-align: center; }
+        .btn-contact { display: block; width: 100%; }
+    }
+
+    .hero {
+        padding-top: 140px;
+        .hero-text h1 { font-size: 2.2rem; }
+        .hero-stats { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 10px; 
+            align-items: center; 
+        }
+    }
+
+    .section-title { font-size: 2rem !important; margin-bottom: 40px !important; }
+
+    .benefits {
+        padding: 60px 0;
+        .benefit-item { padding: 30px 20px; }
+    }
+
+    .faq {
+        padding: 60px 0;
+        .faq-question { font-size: 0.95rem; padding: 15px; }
+    }
+
+    .final-cta {
+        padding: 80px 0;
+        .cta-content h2 { font-size: 2rem; }
+        .btn-main-cta { width: 100%; padding: 18px 20px; font-size: 1.1rem; }
+    }
+
+    footer {
+        .footer-grid {
+            flex-direction: column;
+            gap: 20px;
+            text-align: center;
+        }
+    }
+}
+
+// TELAS MUITO PEQUENAS
+@media (max-width: 480px) {
+    .hero-text h1 { font-size: 1.8rem; }
+    .about-card h2 { font-size: 2rem; }
+    .hero-form-card { padding: 25px 20px; }
+}
